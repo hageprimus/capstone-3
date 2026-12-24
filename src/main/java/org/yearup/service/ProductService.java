@@ -27,23 +27,19 @@ public class ProductService
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                        .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .filter(Product::isFeatured)
+                       //.filter(Product::isFeatured)
                        .toList();
     }
 
-    public List<Product> listByCategoryId(int categoryId)
-    {
+    public List<Product> listByCategoryId(int categoryId) {
         return productRepository.findByCategoryId(categoryId);
     }
 
-    public Product getById(int productId)
-    {
+    public Product getById(int productId) {
         return productRepository.findById(productId).orElse(null);
     }
 
-    public Product create(Product product)
-    {
-        product.setProductId(0);
+    public Product create(Product product) {
         return productRepository.save(product);
     }
 
