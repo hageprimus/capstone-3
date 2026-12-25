@@ -28,15 +28,13 @@ public class ProductsController
     public List<Product> search(@RequestParam(name="cat", required = false) Integer categoryId,
                                 @RequestParam(name="minPrice", required = false) BigDecimal minPrice,
                                 @RequestParam(name="maxPrice", required = false) BigDecimal maxPrice,
-                                @RequestParam(name="subCategory", required = false) String subCategory)
-    {
+                                @RequestParam(name="subCategory", required = false) String subCategory) {
         return productService.search(categoryId, minPrice, maxPrice, subCategory);
     }
 
     @GetMapping("{id}")
     @PreAuthorize("permitAll()")
-    public Product getById(@PathVariable int id)
-    {
+    public Product getById(@PathVariable int id) {
         Product product = productService.getById(id);
 
         if (product == null)
@@ -47,16 +45,14 @@ public class ProductsController
 
     @PostMapping()
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Product> addProduct(@RequestBody Product product)
-    {
+    public ResponseEntity<Product> addProduct(@RequestBody Product product) {
         Product saved = productService.create(product);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public Product updateProduct(@PathVariable int id, @RequestBody Product product)
-    {
+    public Product updateProduct(@PathVariable int id, @RequestBody Product product) {
         if (productService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
@@ -65,8 +61,7 @@ public class ProductsController
 
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Void> deleteProduct(@PathVariable int id)
-    {
+    public ResponseEntity<Void> deleteProduct(@PathVariable int id) {
         if (productService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
