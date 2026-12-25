@@ -6,6 +6,7 @@ import org.yearup.models.Product;
 import org.yearup.repository.CategoryRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoryService {
@@ -20,7 +21,7 @@ public class CategoryService {
     }
 
     public Category getById(int categoryId) {
-        return categoryRepository.findByCategoryId(categoryId);
+        return categoryRepository.findById(categoryId).orElse(null);
     }
 
     public Category create(Category category) {
@@ -30,7 +31,6 @@ public class CategoryService {
     public Category update(int categoryId, Category category) {
         Category existing = categoryRepository.findById(categoryId).orElseThrow();
         existing.setName(category.getName());
-        existing.setCategoryId(category.getCategoryId());
         existing.setDescription(category.getDescription());
         return categoryRepository.save(existing);
     }
