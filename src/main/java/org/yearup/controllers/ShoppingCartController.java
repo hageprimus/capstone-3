@@ -33,9 +33,7 @@ public class ShoppingCartController {
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        ShoppingCart cart = shoppingCartService.getByUserId(userId);
-        if (cart.getItems().isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
-        return cart;
+        return shoppingCartService.getByUserId(userId);
     }
 
     @PostMapping("products/{productId}")

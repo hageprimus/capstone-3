@@ -1,7 +1,6 @@
 package org.yearup.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

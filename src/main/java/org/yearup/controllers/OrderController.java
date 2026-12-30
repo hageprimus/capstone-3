@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.*;
 import org.yearup.service.*;
 
@@ -35,6 +36,9 @@ public class OrderController {
         User user = userService.getByUserName(userName);
         Profile profile = profileService.getById(user.getId());
         ShoppingCart cart = shoppingCartService.getByUserId(user.getId());
+
+        //Throw 400 BAD REQUEST if we have an empty cart
+        if (cart.getItems().isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
 
         //Create order
         Order order = orderService.create(profile, cart);
