@@ -8,7 +8,7 @@ import java.math.RoundingMode;
 public class ShoppingCartItem
 {
     private Product product = null;
-    private int quantity = 1;
+    private int quantity = 0;
     private BigDecimal discountPercent = BigDecimal.ZERO;
 
     public Product getProduct()
