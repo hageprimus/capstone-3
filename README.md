@@ -1,4 +1,4 @@
-# Videogame Store REST Application
+# Video Game Store REST Application
 This repository features the backend of a hypothetical online sale platform for physical video games. The example *frontend* is included as a .zip file in the root folder of the repository.
 
 ## Features
