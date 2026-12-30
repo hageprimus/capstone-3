@@ -1,6 +1,7 @@
 package org.yearup.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -47,12 +48,15 @@ public class ShoppingCartItem
         return this.product.getProductId();
     }
 
-    public BigDecimal getLineTotal()
-    {
-        BigDecimal basePrice = product.getPrice();
-        BigDecimal subTotal = basePrice.multiply(BigDecimal.valueOf(this.quantity));
-        BigDecimal discountAmount = subTotal.multiply(discountPercent);
+    private BigDecimal getSubTotal() {
+        return product.getPrice().multiply(BigDecimal.valueOf(this.quantity));
+    }
 
-        return subTotal.subtract(discountAmount).setScale(2, RoundingMode.HALF_UP);
+    public BigDecimal getDiscount() {
+        return getSubTotal().multiply(discountPercent);
+    }
+
+    public BigDecimal getLineTotal() {
+        return getSubTotal().subtract(getDiscount()).setScale(2, RoundingMode.HALF_UP);
     }
 }

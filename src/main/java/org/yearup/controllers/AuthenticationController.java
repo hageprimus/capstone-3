@@ -28,7 +28,6 @@ import org.yearup.security.jwt.TokenProvider;
 @CrossOrigin
 @PreAuthorize("permitAll()")
 public class AuthenticationController {
-
     private final TokenProvider tokenProvider;
     private final AuthenticationManager authenticationManager;
     private final UserService userService;

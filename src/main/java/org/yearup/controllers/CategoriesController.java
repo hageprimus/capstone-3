@@ -31,7 +31,9 @@ public class CategoriesController {
 
     @GetMapping("{id}")
     public Category getById(@PathVariable int id) {
-        return categoryService.getById(id);
+        Category category = categoryService.getById(id);
+        if (category == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        return category;
     }
 
     @GetMapping("{categoryId}/products")

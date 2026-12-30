@@ -36,10 +36,7 @@ public class ProductsController
     @PreAuthorize("permitAll()")
     public Product getById(@PathVariable int id) {
         Product product = productService.getById(id);
-
-        if (product == null)
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-
+        if (product == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         return product;
     }
 
