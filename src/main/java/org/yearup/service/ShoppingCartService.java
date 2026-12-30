@@ -40,14 +40,14 @@ public class ShoppingCartService {
         return newCart;
     }
 
-    public ShoppingCart update(int userId, int productId, int quantity) {
+    public ShoppingCart update(int userId, int productId, int quantity, boolean overrideQuantity) {
         //Retrieve user's cart
         ShoppingCart cart = getByUserId(userId);
 
         //Check if the item we want to update is in our cart already; otherwise, add it
         ShoppingCartItem item = cart.contains(productId) ? cart.get(productId) : new ShoppingCartItem();
         item.setProduct(productService.getById(productId));
-        item.setQuantity(item.getQuantity() + quantity);
+        item.setQuantity((overrideQuantity ? 0 : item.getQuantity()) + quantity);
         cart.add(item);
 
         //Update the database
