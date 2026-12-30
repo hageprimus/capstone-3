@@ -18,7 +18,7 @@ import java.security.Principal;
 @RestController
 @RequestMapping("cart")
 @CrossOrigin
-@PreAuthorize("hasRole('ROLE_USER')")
+@PreAuthorize("hasRole('ROLE_USER') || hasRole('ROLE_ADMIN')")
 public class ShoppingCartController {
     private final ShoppingCartService shoppingCartService;
     private final UserService userService;

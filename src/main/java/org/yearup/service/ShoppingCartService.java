@@ -65,7 +65,7 @@ public class ShoppingCartService {
         //Retrieve user's cart
         ShoppingCart cart = getByUserId(userId);
 
-        //Clear the cart's hash map by setting it to an empty one
+        //Clear the cart's HashMap by setting it to an empty one
         Map<Integer, ShoppingCartItem> empty = new HashMap<>();
         cart.setItems(empty);
 

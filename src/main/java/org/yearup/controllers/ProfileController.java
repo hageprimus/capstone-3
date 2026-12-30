@@ -12,7 +12,7 @@ import java.security.Principal;
 @RestController
 @RequestMapping("profile")
 @CrossOrigin
-@PreAuthorize("hasRole('ROLE_USER')")
+@PreAuthorize("hasRole('ROLE_USER') || hasRole('ROLE_ADMIN')")
 public class ProfileController {
     private final ProfileService profileService;
     private final UserService userService;
